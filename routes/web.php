@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\TabelaPrecoController;
+use App\Http\Controllers\PrazoTabelaPrecoController;
 
 
 Route::get('/', function () {
@@ -21,6 +22,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('grupos', GrupoController::class);
     Route::resource('tabelas-precos', TabelaPrecoController::class);
     
+    Route::resource('tabelas-precos.prazos',PrazoTabelaPrecoController::class);
+    
+
 });
 
 require __DIR__.'/auth.php';

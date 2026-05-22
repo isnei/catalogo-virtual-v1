@@ -106,6 +106,13 @@
                                             Editar
                                         </a>
 
+                                        <a
+                                            href="{{ route('tabelas-precos.prazos.index', $tabela) }}"
+                                            class="text-green-600 hover:text-green-900"
+                                        >
+                                            Prazos
+                                        </a>
+
                                         <form
                                             action="{{ route('tabelas-precos.destroy', $tabela) }}"
                                             method="POST"

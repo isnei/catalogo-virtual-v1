@@ -14,6 +14,8 @@ class PrazoTabelaPreco extends Model
         'nome',
         'dias',
         'markup',
+        'acrescimo_percentual',
+        'acrescimo_valor',
         'ordem',
         'ativo',
     ];
@@ -21,6 +23,8 @@ class PrazoTabelaPreco extends Model
     protected $casts = [
         'markup' => 'decimal:4',
         'ativo' => 'boolean',
+        'acrescimo_percentual' => 'decimal:4',
+        'acrescimo_valor' => 'decimal:2',
     ];
 
     /*
