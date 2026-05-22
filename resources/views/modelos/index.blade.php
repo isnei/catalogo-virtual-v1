@@ -100,6 +100,13 @@
                             <div class="mt-6 flex items-center justify-end gap-4">
 
                                 <a
+                                    href="{{ route('modelos.show', $modelo) }}"
+                                    class="text-green-600 hover:text-green-900 text-sm"
+                                >
+                                    Visualizar
+                                </a>
+                                
+                                <a
                                     href="{{ route('modelos.edit', $modelo) }}"
                                     class="text-indigo-600 hover:text-indigo-900 text-sm"
                                 >

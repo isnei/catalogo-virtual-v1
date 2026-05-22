@@ -6,6 +6,10 @@ use App\Http\Requests\AtualizarModeloRequest;
 use App\Http\Requests\SalvarModeloRequest;
 use App\Models\Modelo;
 use App\Models\Construcao;
+use App\Models\PrazoTabelaPreco;
+use App\Models\TabelaPreco;
+use App\Services\CalculadoraPrecoService;
+
 
 class ModeloController extends Controller
 {
@@ -81,6 +85,62 @@ class ModeloController extends Controller
         return redirect()
             ->route('modelos.index')
             ->with('success', 'Modelo atualizado com sucesso.');
+    }
+
+    public function show(
+        Modelo $modelo,
+        CalculadoraPrecoService $calculadoraPrecoService
+    ) {
+
+        $modelo->load([
+            'cores.imagens',
+            'construcoes.grade',
+        ]);
+
+        $tabelasPrecos = TabelaPreco::query()
+            ->with([
+                'prazos' => function ($query) {
+
+                    $query->where('ativo', true)
+                        ->orderBy('ordem');
+
+                }
+            ])
+            ->where('ativa', true)
+            ->orderBy('nome')
+            ->get();
+
+        $precos = [];
+
+        foreach ($modelo->construcoes as $construcao) {
+
+            foreach ($tabelasPrecos as $tabelaPreco) {
+
+                foreach ($tabelaPreco->prazos as $prazo) {
+
+                    $precos[
+                        $construcao->id
+                    ][
+                        $tabelaPreco->id
+                    ][
+                        $prazo->id
+                    ] =
+                        $calculadoraPrecoService->calcular(
+                            $modelo,
+                            $construcao,
+                            $prazo
+                        );
+                }
+            }
+        }
+
+        return view('modelos.show', [
+
+            'modelo' => $modelo,
+            'tabelasPrecos' => $tabelasPrecos,
+            'precos' => $precos,
+
+        ]);
     }
 
     public function destroy(Modelo $modelo)
