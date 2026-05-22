@@ -16,7 +16,10 @@
                         Dashboard
                     </x-nav-link>
 
-                    <x-nav-link href="#">
+                    <x-nav-link
+                        :href="route('modelos.index')"
+                        :active="request()->routeIs('modelos.*')"
+                    >
                         Modelos
                     </x-nav-link>
 
@@ -110,7 +113,10 @@
                 Dashboard
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="#">
+            <x-responsive-nav-link
+                :href="route('modelos.index')"
+                :active="request()->routeIs('modelos.*')"
+            >
                 Modelos
             </x-responsive-nav-link>
 
