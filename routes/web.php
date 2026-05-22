@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\TabelaPrecoController;
 use App\Http\Controllers\PrazoTabelaPrecoController;
+use App\Http\Controllers\RepresentanteController;
 
 
 Route::get('/', function () {
@@ -23,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('tabelas-precos', TabelaPrecoController::class);
     
     Route::resource('tabelas-precos.prazos',PrazoTabelaPrecoController::class);
+    Route::resource('representantes',RepresentanteController::class);
     
 
 });

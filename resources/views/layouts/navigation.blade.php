@@ -35,7 +35,10 @@
                         Tabelas
                     </x-nav-link>
 
-                    <x-nav-link href="#">
+                    <x-nav-link
+                        :href="route('representantes.index')"
+                        :active="request()->routeIs('representantes.*')"
+                    >
                         Representantes
                     </x-nav-link>
 
@@ -126,7 +129,10 @@
                 Tabelas
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="#">
+            <x-responsive-nav-link
+                :href="route('representantes.index')"
+                :active="request()->routeIs('representantes.*')"
+            >
                 Representantes
             </x-responsive-nav-link>
 
