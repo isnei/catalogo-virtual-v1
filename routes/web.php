@@ -7,6 +7,8 @@ use App\Http\Controllers\TabelaPrecoController;
 use App\Http\Controllers\PrazoTabelaPrecoController;
 use App\Http\Controllers\RepresentanteController;
 use App\Http\Controllers\ModeloController;
+use App\Http\Controllers\CorModeloController;
+
 
 
 Route::get('/', function () {
@@ -27,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('tabelas-precos.prazos',PrazoTabelaPrecoController::class);
     Route::resource('representantes',RepresentanteController::class);
     Route::resource('modelos', ModeloController::class);
+    Route::resource('modelos.cores',CorModeloController::class);
     
 
 });

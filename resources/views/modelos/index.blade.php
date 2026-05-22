@@ -106,6 +106,13 @@
                                     Editar
                                 </a>
 
+                                <a
+                                    href="{{ route('modelos.cores.index', $modelo) }}"
+                                    class="text-green-600 hover:text-green-900 text-sm"
+                                >
+                                    Cores
+                                </a>
+
                                 <form
                                     action="{{ route('modelos.destroy', $modelo) }}"
                                     method="POST"
