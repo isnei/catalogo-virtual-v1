@@ -11,8 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('imagem_cor_modelos', function (Blueprint $table) {
+        Schema::create('imagens_cores_modelos', function (Blueprint $table) {
+
             $table->id();
+
+            $table->foreignId('cor_modelo_id')
+                ->constrained('cores_modelos')
+                ->cascadeOnDelete();
+
+            $table->string('arquivo');
+
+            $table->integer('ordem')->default(0);
+
             $table->timestamps();
         });
     }

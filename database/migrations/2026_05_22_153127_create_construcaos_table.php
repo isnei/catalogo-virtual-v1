@@ -11,8 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('construcaos', function (Blueprint $table) {
+        Schema::create('construcoes', function (Blueprint $table) {
+
             $table->id();
+
+            $table->string('codigo')->unique();
+
+            $table->string('descricao');
+
+            $table->string('imagem')->nullable();
+
+            $table->decimal('preco', 10, 2)->default(0);
+
+            $table->text('observacoes')->nullable();
+
+            $table->boolean('ativo')->default(true);
+
             $table->timestamps();
         });
     }

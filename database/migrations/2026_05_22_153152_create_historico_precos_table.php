@@ -11,8 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('historico_precos', function (Blueprint $table) {
+        Schema::create('historicos_precos', function (Blueprint $table) {
+
             $table->id();
+
+            $table->morphs('historicoavel');
+
+            $table->decimal('preco_antigo', 10, 2);
+
+            $table->decimal('preco_novo', 10, 2);
+
+            $table->text('motivo')->nullable();
+
+            $table->foreignId('user_id')
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
+
             $table->timestamps();
         });
     }

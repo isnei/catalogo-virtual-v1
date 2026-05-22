@@ -17,6 +17,15 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+
+            $table->unsignedBigInteger('grupo_id')->nullable();
+
+            $table->unsignedBigInteger('representante_id')->nullable();
+            
+            $table->boolean('exibe_preco')->default(true);
+
+            $table->boolean('ativo')->default(true);
+
             $table->rememberToken();
             $table->timestamps();
         });

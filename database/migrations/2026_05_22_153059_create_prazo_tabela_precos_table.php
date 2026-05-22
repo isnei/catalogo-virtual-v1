@@ -11,8 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('prazo_tabela_precos', function (Blueprint $table) {
+        Schema::create('prazos_tabelas_precos', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('tabela_preco_id')
+                ->constrained('tabelas_precos')
+                ->cascadeOnDelete();
+
+            $table->string('nome');
+
+            $table->integer('dias');
+
+            $table->decimal('markup', 10, 4);
+
+            $table->integer('ordem')->default(0);
+
+            $table->boolean('ativo')->default(true);
+
             $table->timestamps();
         });
     }

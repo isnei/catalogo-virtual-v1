@@ -11,8 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cor_modelos', function (Blueprint $table) {
+        Schema::create('cores_modelos', function (Blueprint $table) {
+
             $table->id();
+
+            $table->foreignId('modelo_id')
+                ->constrained('modelos')
+                ->cascadeOnDelete();
+
+            $table->string('nome');
+
+            $table->string('codigo_cor', 20)->nullable();
+
+            $table->text('observacoes')->nullable();
+
+            $table->boolean('ativo')->default(true);
+
             $table->timestamps();
         });
     }

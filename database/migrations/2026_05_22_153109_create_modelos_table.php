@@ -12,7 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('modelos', function (Blueprint $table) {
+
             $table->id();
+
+            $table->string('referencia')->unique();
+
+            $table->string('reduzido')->index();
+
+            $table->decimal('preco_base', 10, 2)->default(0);
+
+            $table->text('observacoes')->nullable();
+
+            $table->boolean('ativo')->default(true);
+
             $table->timestamps();
         });
     }

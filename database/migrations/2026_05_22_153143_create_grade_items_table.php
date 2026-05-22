@@ -11,8 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('grade_items', function (Blueprint $table) {
+        Schema::create('grade_itens', function (Blueprint $table) {
+
             $table->id();
+
+            $table->foreignId('grade_id')
+                ->constrained('grades')
+                ->cascadeOnDelete();
+
+            $table->string('numero');
+
+            $table->integer('ordem')->default(0);
+
             $table->timestamps();
         });
     }

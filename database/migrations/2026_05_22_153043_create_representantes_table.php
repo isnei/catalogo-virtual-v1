@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('representantes', function (Blueprint $table) {
             $table->id();
+
+            $table->string('razao_social');
+
+            $table->boolean('ativo')->default(true);
+
             $table->timestamps();
         });
     }

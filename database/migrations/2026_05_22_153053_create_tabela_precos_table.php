@@ -11,8 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tabela_precos', function (Blueprint $table) {
+        Schema::create('tabelas_precos', function (Blueprint $table) {
             $table->id();
+
+            $table->string('nome');
+
+            $table->text('observacoes')->nullable();
+
+            $table->boolean('ativa')->default(true);
+
             $table->timestamps();
         });
     }
