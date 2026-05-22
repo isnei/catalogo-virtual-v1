@@ -66,7 +66,7 @@
                         <div class="mt-6 flex items-center justify-end gap-4">
 
                             <a
-                                href="#"
+                                href="{{ route('grades.itens.index', $grade) }}"
                                 class="text-green-600 hover:text-green-900 text-sm"
                             >
                                 Itens
