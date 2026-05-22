@@ -45,6 +45,15 @@ class AtualizarModeloRequest extends FormRequest
                 'required',
                 'boolean',
             ],
+
+            'construcoes' => [
+                'nullable',
+                'array',
+            ],
+
+            'construcoes.*' => [
+                'exists:construcoes,id',
+            ],
         ];
     }
 

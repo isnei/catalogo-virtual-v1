@@ -139,6 +139,57 @@
 
     </div>
 
+    <div>
+
+        <x-input-label
+            value="Construções Vinculadas"
+        />
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            @foreach($construcoes as $construcao)
+
+                <label class="flex items-center gap-3">
+
+                    <input
+                        type="checkbox"
+                        name="construcoes[]"
+                        value="{{ $construcao->id }}"
+
+                        @checked(
+                            in_array(
+                                $construcao->id,
+                                old(
+                                    'construcoes',
+                                    isset($modelo)
+                                        ? $modelo->construcoes
+                                            ->pluck('id')
+                                            ->toArray()
+                                        : []
+                                )
+                            )
+                        )
+
+                        class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                    >
+
+                    <span class="text-sm text-gray-700">
+                        {{ $construcao->codigo }}
+                    </span>
+
+                </label>
+
+            @endforeach
+
+        </div>
+
+        <x-input-error
+            :messages="$errors->get('construcoes')"
+            class="mt-2"
+        />
+
+    </div>
+
     <div class="flex justify-end">
 
         <button
