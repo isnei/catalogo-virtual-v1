@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('modelos', ModeloController::class);
     Route::resource('modelos.cores',CorModeloController::class);
     Route::resource('modelos.cores.imagens',ImagemCorModeloController::class);
-    Route::resource('construcoes',ConstrucaoController::class);
+    Route::resource('construcoes',ConstrucaoController::class)->parameters(['construcoes' => 'construcao',]);
     Route::resource('grades',GradeController::class);
     Route::resource('grades.itens',GradeItemController::class);
 

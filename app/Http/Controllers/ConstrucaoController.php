@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AtualizarConstrucaoRequest;
 use App\Http\Requests\SalvarConstrucaoRequest;
 use App\Models\Construcao;
+use App\Models\Grade;
 
 class ConstrucaoController extends Controller
 {
@@ -19,7 +20,12 @@ class ConstrucaoController extends Controller
 
     public function create()
     {
-        return view('construcoes.create');
+        $grades = Grade::query()
+            ->orderBy('nome')
+            ->get();
+
+        return view('construcoes.create', compact('grades'));
+    
     }
 
     public function store(SalvarConstrucaoRequest $request)
@@ -33,7 +39,14 @@ class ConstrucaoController extends Controller
 
     public function edit(Construcao $construcao)
     {
-        return view('construcoes.edit', compact('construcao'));
+        $grades = Grade::query()
+            ->orderBy('nome')
+            ->get();
+
+        return view('construcoes.edit', compact(
+            'construcao',
+            'grades'
+        ));
     }
 
     public function update(

@@ -103,6 +103,48 @@
     <div>
 
         <x-input-label
+            for="grade_id"
+            value="Grade"
+        />
+
+        <select
+            name="grade_id"
+            id="grade_id"
+            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+        >
+
+            <option value="">
+                Selecione
+            </option>
+
+            @foreach($grades as $grade)
+
+                <option
+                    value="{{ $grade->id }}"
+                    @selected(
+                        old(
+                            'grade_id',
+                            $construcao->grade_id ?? ''
+                        ) == $grade->id
+                    )
+                >
+                    {{ $grade->nome }}
+                </option>
+
+            @endforeach
+
+        </select>
+
+        <x-input-error
+            :messages="$errors->get('grade_id')"
+            class="mt-2"
+        />
+
+    </div>
+
+    <div>
+
+        <x-input-label
             for="observacoes"
             value="Observações"
         />

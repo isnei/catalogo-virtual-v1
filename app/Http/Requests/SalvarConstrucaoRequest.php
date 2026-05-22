@@ -44,6 +44,11 @@ class SalvarConstrucaoRequest extends FormRequest
                 'string',
             ],
 
+            'grade_id' => [
+                'nullable',
+                'exists:grades,id',
+            ],
+
             'ativo' => [
                 'required',
                 'boolean',
