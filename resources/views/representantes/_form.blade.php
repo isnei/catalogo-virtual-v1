@@ -29,57 +29,6 @@
     <div>
 
         <x-input-label
-            for="tabelas_precos"
-            value="Tabelas de Preço"
-        />
-
-        <select
-            name="tabelas_precos[]"
-            id="tabelas_precos"
-            multiple
-            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm min-h-[180px]"
-        >
-
-            @foreach($tabelas as $tabela)
-
-                <option
-                    value="{{ $tabela->id }}"
-
-                    @selected(
-                        in_array(
-                            $tabela->id,
-                            old(
-                                'tabelas_precos',
-                                isset($representante)
-                                    ? $representante->tabelasPrecos
-                                        ->pluck('id')
-                                        ->toArray()
-                                    : []
-                            )
-                        )
-                    )
-                >
-                    {{ $tabela->nome }}
-                </option>
-
-            @endforeach
-
-        </select>
-
-        <p class="text-sm text-gray-500 mt-2">
-            Segure CTRL para selecionar múltiplas tabelas.
-        </p>
-
-        <x-input-error
-            :messages="$errors->get('tabelas_precos')"
-            class="mt-2"
-        />
-
-    </div>
-
-    <div>
-
-        <x-input-label
             for="ativo"
             value="Situação"
         />
@@ -108,6 +57,58 @@
 
         <x-input-error
             :messages="$errors->get('ativo')"
+            class="mt-2"
+        />
+
+    </div>
+
+    <div>
+
+        <x-input-label
+            value="Tabelas Permitidas"
+        />
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+
+            @foreach($tabelas as $tabelaPreco)
+
+                <label class="flex items-center gap-3">
+
+                    <input
+                        type="checkbox"
+                        name="tabelas_precos[]"
+                        value="{{ $tabelaPreco->id }}"
+
+                        @checked(
+                            in_array(
+                                $tabelaPreco->id,
+                                old(
+                                    'tabelas_precos',
+                                    isset($representante)
+                                        ? $representante
+                                            ->tabelasPrecos
+                                            ->pluck('id')
+                                            ->toArray()
+                                        : []
+                                )
+                            )
+                        )
+
+                        class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                    >
+
+                    <span class="text-sm text-gray-700">
+                        {{ $tabelaPreco->nome }}
+                    </span>
+
+                </label>
+
+            @endforeach
+
+        </div>
+
+        <x-input-error
+            :messages="$errors->get('tabelas_precos')"
             class="mt-2"
         />
 
