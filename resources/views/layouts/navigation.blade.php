@@ -39,6 +39,13 @@
                     <x-nav-link href="#">
                         Usuários
                     </x-nav-link>
+
+                    <x-nav-link
+                        :href="route('grupos.index')"
+                        :active="request()->routeIs('grupos.*')"
+                    >
+                        Grupos
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -119,6 +126,13 @@
 
             <x-responsive-nav-link href="#">
                 Usuários
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                :href="route('grupos.index')"
+                :active="request()->routeIs('grupos.*')"
+            >
+                Grupos
             </x-responsive-nav-link>
         </div>
 
