@@ -124,6 +124,13 @@
                                     Editar
                                 </a>
 
+                                <a
+                                    href="{{ route('modelos.cores.imagens.index', [$modelo, $cor]) }}"
+                                    class="text-green-600 hover:text-green-900 text-sm"
+                                >
+                                    Imagens
+                                </a>
+
                                 <form
                                     action="{{ route('modelos.cores.destroy', [$modelo, $cor]) }}"
                                     method="POST"
