@@ -13,7 +13,31 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                        Dashboard
+                    </x-nav-link>
+
+                    <x-nav-link href="#">
+                        Modelos
+                    </x-nav-link>
+
+                    <x-nav-link href="#">
+                        Construções
+                    </x-nav-link>
+
+                    <x-nav-link href="#">
+                        Grades
+                    </x-nav-link>
+
+                    <x-nav-link href="#">
+                        Tabelas
+                    </x-nav-link>
+
+                    <x-nav-link href="#">
+                        Representantes
+                    </x-nav-link>
+
+                    <x-nav-link href="#">
+                        Usuários
                     </x-nav-link>
                 </div>
             </div>
@@ -67,8 +91,34 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
+            <x-responsive-nav-link
+                :href="route('dashboard')"
+                :active="request()->routeIs('dashboard')">
+                Dashboard
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                Modelos
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                Construções
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                Grades
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                Tabelas
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                Representantes
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="#">
+                Usuários
             </x-responsive-nav-link>
         </div>
 
