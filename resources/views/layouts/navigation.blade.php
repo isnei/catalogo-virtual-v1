@@ -28,7 +28,10 @@
                         Grades
                     </x-nav-link>
 
-                    <x-nav-link href="#">
+                    <x-nav-link
+                        :href="route('tabelas-precos.index')"
+                        :active="request()->routeIs('tabelas-precos.*')"
+                    >
                         Tabelas
                     </x-nav-link>
 
@@ -116,7 +119,10 @@
                 Grades
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="#">
+            <x-responsive-nav-link 
+                :href="route('tabelas-precos.index')"
+                :active="request()->routeIs('tabelas-precos.*')"
+            >
                 Tabelas
             </x-responsive-nav-link>
 
