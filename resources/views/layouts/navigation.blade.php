@@ -23,7 +23,10 @@
                         Modelos
                     </x-nav-link>
 
-                    <x-nav-link href="#">
+                    <x-nav-link
+                        :href="route('construcoes.index')"
+                        :active="request()->routeIs('construcoes.*')"
+                    >
                         Construções
                     </x-nav-link>
 
@@ -120,7 +123,10 @@
                 Modelos
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="#">
+            <x-responsive-nav-link
+                :href="route('construcoes.index')"
+                :active="request()->routeIs('construcoes.*')"
+            >
                 Construções
             </x-responsive-nav-link>
 

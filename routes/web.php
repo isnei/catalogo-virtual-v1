@@ -9,6 +9,8 @@ use App\Http\Controllers\RepresentanteController;
 use App\Http\Controllers\ModeloController;
 use App\Http\Controllers\CorModeloController;
 use App\Http\Controllers\ImagemCorModeloController;
+use App\Http\Controllers\ConstrucaoController;
+
 
 
 
@@ -32,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('modelos', ModeloController::class);
     Route::resource('modelos.cores',CorModeloController::class);
     Route::resource('modelos.cores.imagens',ImagemCorModeloController::class);
+    Route::resource('construcoes',ConstrucaoController::class);
     
 
 });
