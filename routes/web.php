@@ -10,7 +10,7 @@ use App\Http\Controllers\ModeloController;
 use App\Http\Controllers\CorModeloController;
 use App\Http\Controllers\ImagemCorModeloController;
 use App\Http\Controllers\ConstrucaoController;
-
+use App\Http\Controllers\GradeController;
 
 
 
@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('modelos.cores',CorModeloController::class);
     Route::resource('modelos.cores.imagens',ImagemCorModeloController::class);
     Route::resource('construcoes',ConstrucaoController::class);
+    Route::resource('grades',GradeController::class);
     
 
 });

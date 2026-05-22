@@ -30,7 +30,10 @@
                         Construções
                     </x-nav-link>
 
-                    <x-nav-link href="#">
+                    <x-nav-link
+                        :href="route('grades.index')"
+                        :active="request()->routeIs('grades.*')"
+                    >
                         Grades
                     </x-nav-link>
 
@@ -130,7 +133,10 @@
                 Construções
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="#">
+            <x-responsive-nav-link
+                :href="route('grades.index')"
+                :active="request()->routeIs('grades.*')"
+            >
                 Grades
             </x-responsive-nav-link>
 
