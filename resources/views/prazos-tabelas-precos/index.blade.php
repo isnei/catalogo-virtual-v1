@@ -16,12 +16,23 @@
 
             </div>
 
-            <a
-                href="{{ route('tabelas-precos.prazos.create', $tabela) }}"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm"
-            >
-                Novo Prazo
-            </a>
+            <div class="flex items-center gap-4">
+
+                <a
+                    href="{{ route('tabelas-precos.index') }}"
+                    class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+                >
+                    ← Voltar para Tabelas
+                </a>
+
+                <a
+                    href="{{ route('tabelas-precos.prazos.create', $tabela) }}"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm"
+                >
+                    Novo Prazo
+                </a>
+
+            </div>
 
         </div>
 

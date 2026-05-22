@@ -2,15 +2,26 @@
 
     <x-slot name="header">
 
-        <div>
+        <div class="flex items-center justify-between">
 
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Editar Prazo
-            </h2>
+            <div>
 
-            <p class="text-sm text-gray-500 mt-1">
-                Tabela: {{ $tabela->nome }}
-            </p>
+                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                    Editar Prazo
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Tabela: {{ $tabela->nome }}
+                </p>
+
+            </div>
+
+            <a
+                href="{{ route('tabelas-precos.prazos.index', $tabela) }}"
+                class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+            >
+                ← Voltar para Prazos
+            </a>
 
         </div>
 
@@ -26,6 +37,7 @@
                     action="{{ route('tabelas-precos.prazos.update', [$tabela, $prazo]) }}"
                     method="POST"
                 >
+                    @csrf
                     @method('PUT')
 
                     @include('prazos-tabelas-precos._form')

@@ -16,6 +16,13 @@
 
             </div>
 
+            <a
+                href="{{ route('tabelas-precos.prazos.index', $tabela) }}"
+                class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+            >
+                ← Voltar para Prazos
+            </a>
+
         </div>
 
     </x-slot>
